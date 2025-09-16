@@ -29,7 +29,6 @@ const features = [
 
 export default function Home() {
   const heroImage = placeholderImages.find(p => p.id === "hero-background");
-  const galleryImages = placeholderImages.filter(p => p.id.startsWith("gallery-"));
 
   return (
     <div className="flex flex-col min-h-[calc(100vh-3.5rem)]">
@@ -78,31 +77,6 @@ export default function Home() {
                   <p className="text-muted-foreground">{feature.description}</p>
                 </CardContent>
               </Card>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="w-full py-16 md:py-24 bg-card">
-        <div className="container mx-auto px-4 md:px-6">
-          <div className="text-center max-w-2xl mx-auto">
-            <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl font-headline">Visual Insights</h2>
-            <p className="mt-4 text-muted-foreground md:text-xl">
-              A quick look at what our analysis can provide.
-            </p>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 mt-12">
-            {galleryImages.map((image) => (
-              <div key={image.id} className="relative aspect-[4/3] w-full overflow-hidden rounded-lg">
-                <Image
-                  src={image.imageUrl}
-                  alt={image.description}
-                  fill
-                  className="object-cover"
-                  data-ai-hint={image.imageHint}
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                />
-              </div>
             ))}
           </div>
         </div>
