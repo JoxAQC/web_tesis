@@ -5,6 +5,42 @@
       "description": "Abstract background with data visualizations",
       "imageUrl": "https://picsum.photos/seed/hero/1920/1080",
       "imageHint": "data visualization"
+    },
+    {
+      "id": "gallery-1",
+      "description": "A chart showing positive and negative trends",
+      "imageUrl": "https://picsum.photos/seed/g1/600/400",
+      "imageHint": "chart analytics"
+    },
+    {
+      "id": "gallery-2",
+      "description": "A word cloud of customer feedback",
+      "imageUrl": "https://picsum.photos/seed/g2/600/400",
+      "imageHint": "word cloud"
+    },
+    {
+      "id": "gallery-3",
+      "description": "A dashboard with various metrics",
+      "imageUrl": "https://picsum.photos/seed/g3/600/400",
+      "imageHint": "dashboard metrics"
+    },
+    {
+      "id": "gallery-4",
+      "description": "People collaborating around a desk with charts",
+      "imageUrl": "https://picsum.photos/seed/g4/600/400",
+      "imageHint": "team collaboration"
+    },
+    {
+      "id": "gallery-5",
+      "description": "Close up of a screen with code and graphs",
+      "imageUrl": "https://picsum.photos/seed/g5/600/400",
+      "imageHint": "data screen"
+    },
+    {
+      "id": "gallery-6",
+      "description": "An abstract representation of data network",
+      "imageUrl": "https://picsum.photos/seed/g6/600/400",
+      "imageHint": "data network"
     }
   ]
 }
