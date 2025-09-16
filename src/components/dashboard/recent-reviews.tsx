@@ -1,8 +1,8 @@
-import { sampleReviews } from '@/lib/mock-data';
 import { Card, CardContent } from '@/components/ui/card';
 import { Star } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { ScrollArea } from '@/components/ui/scroll-area';
+import type { Review } from '@/lib/mock-data';
 
 const StarRating = ({ rating }: { rating: number }) => {
   const fullStars = Math.floor(rating);
@@ -20,11 +20,15 @@ const StarRating = ({ rating }: { rating: number }) => {
   );
 };
 
-export default function RecentReviews() {
+export default function RecentReviews({ reviews }: { reviews?: Review[] }) {
+  if (!reviews || reviews.length === 0) {
+    return <p className="text-sm text-muted-foreground">No recent reviews available.</p>;
+  }
+  
   return (
     <ScrollArea className="h-96 w-full">
       <div className="space-y-4 pr-4">
-        {sampleReviews.map((review, index) => (
+        {reviews.map((review, index) => (
           <Card key={index} className="bg-card hover:bg-secondary/50 transition-colors">
             <CardContent className="p-4">
               <div className="flex items-start gap-4">

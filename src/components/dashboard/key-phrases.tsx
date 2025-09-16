@@ -2,19 +2,24 @@
 
 import { useEffect, useState, useTransition } from 'react';
 import { generateKeyPhrases } from '@/app/actions';
-import { sampleReviews } from '@/lib/mock-data';
 import { Badge } from '@/components/ui/badge';
 import { useToast } from '@/hooks/use-toast';
 import { Skeleton } from '@/components/ui/skeleton';
+import type { Review } from '@/lib/mock-data';
 
-export default function KeyPhrases() {
+export default function KeyPhrases({ reviews }: { reviews?: Review[] }) {
   const [phrases, setPhrases] = useState<string[]>([]);
   const [isPending, startTransition] = useTransition();
   const { toast } = useToast();
 
   useEffect(() => {
+    if (!reviews || reviews.length === 0) {
+      setPhrases([]);
+      return;
+    }
+
     startTransition(async () => {
-      const reviewText = sampleReviews.map(r => r.text).join('\n');
+      const reviewText = reviews.map(r => r.text).join('\n');
       const result = await generateKeyPhrases(reviewText);
       
       if (result.some(p => p.toLowerCase().includes("error"))) {
@@ -28,7 +33,7 @@ export default function KeyPhrases() {
         setPhrases(result);
       }
     });
-  }, [toast]);
+  }, [reviews, toast]);
 
   if (isPending) {
     return (

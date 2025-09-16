@@ -13,6 +13,9 @@ import { Loader2, MapPin, Search } from 'lucide-react';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from '@/components/ui/command';
 import { suggestedLocations } from '@/lib/mock-data';
+import { analyzeUrl } from '@/app/actions';
+import { useToast } from '@/hooks/use-toast';
+import { useAnalysisStore } from '@/hooks/use-analysis-store';
 
 const formSchema = z.object({
   url: z.string().url({ message: "Please enter a valid Google Maps URL." }),
@@ -22,6 +25,9 @@ export default function AnalysisForm() {
   const [loading, setLoading] = useState(false);
   const router = useRouter();
   const [popoverOpen, setPopoverOpen] = useState(false);
+  const { toast } = useToast();
+  const { setResults } = useAnalysisStore();
+
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -30,9 +36,22 @@ export default function AnalysisForm() {
     },
   });
 
-  function onSubmit(values: z.infer<typeof formSchema>) {
+  async function onSubmit(values: z.infer<typeof formSchema>) {
     setLoading(true);
-    router.push('/dashboard');
+    setResults(null);
+    const analysisResults = await analyzeUrl(values.url);
+
+    if (analysisResults.error) {
+       toast({
+        variant: "destructive",
+        title: "Analysis Failed",
+        description: analysisResults.error,
+      });
+      setLoading(false);
+    } else {
+      setResults(analysisResults);
+      router.push('/dashboard');
+    }
   }
 
   return (

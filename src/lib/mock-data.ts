@@ -1,3 +1,9 @@
+export type Review = {
+  author: string;
+  rating: number;
+  text: string;
+};
+
 export const suggestedLocations = [
   { name: "Global Insurance Co.", url: "https://maps.app.goo.gl/example1" },
   { name: "SecureLife Assurance", url: "https://maps.app.goo.gl/example2" },
@@ -25,26 +31,7 @@ const sentimentDistribution = [
   { name: 'Neutral', value: 100, fill: 'hsl(var(--muted-foreground))' },
 ];
 
-export const analysisData = {
-  lexicon: {
-    sentimentOverTime: generateSentimentData(12),
-    sentimentDistribution: sentimentDistribution,
-  },
-  beto: {
-    sentimentOverTime: generateSentimentData(12).map(d => ({
-      ...d,
-      positive: Math.max(0, d.positive + Math.floor(Math.random() * 20) - 10),
-      negative: Math.max(0, d.negative + Math.floor(Math.random() * 10) - 5),
-    })),
-    sentimentDistribution: [
-      { name: 'Positive', value: 450, fill: 'hsl(var(--chart-2))' },
-      { name: 'Negative', value: 120, fill: 'hsl(var(--destructive))' },
-      { name: 'Neutral', value: 80, fill: 'hsl(var(--muted-foreground))' },
-    ],
-  },
-};
-
-export const sampleReviews = [
+export const sampleReviews: Review[] = [
   {
     author: "John D.",
     rating: 5,
@@ -66,3 +53,23 @@ export const sampleReviews = [
     text: "Absolutely terrible. They made a mistake on my policy and it took weeks to get it corrected. Avoid if you can.",
   },
 ];
+
+export const analysisData = {
+  lexicon: {
+    sentimentOverTime: generateSentimentData(12),
+    sentimentDistribution: sentimentDistribution,
+  },
+  beto: {
+    sentimentOverTime: generateSentimentData(12).map(d => ({
+      ...d,
+      positive: Math.max(0, d.positive + Math.floor(Math.random() * 20) - 10),
+      negative: Math.max(0, d.negative + Math.floor(Math.random() * 10) - 5),
+    })),
+    sentimentDistribution: [
+      { name: 'Positive', value: 450, fill: 'hsl(var(--chart-2))' },
+      { name: 'Negative', value: 120, fill: 'hsl(var(--destructive))' },
+      { name: 'Neutral', value: 80, fill: 'hsl(var(--muted-foreground))' },
+    ],
+  },
+  reviews: sampleReviews
+};
